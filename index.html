@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="description" content="Crie e exporte mapas de persona para empreendedorismo digital">
+    <title>Mapa da Persona - Empreendedorismo Digital</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div class="container">
+        <div id="mapa-para-exportar" class="paper">
+            <header>
+                <h1>MAPA DA PERSONA</h1>
+                <div class="logo">
+                    <p><strong>EMPREENDEDORISMO DIGITAL</strong></p>
+                    <span>Marketing Digital</span>
+                </div>
+            </header>
+            <div class="mapa-grid">
+                <div class="coluna-bio">
+                    <div class="bloco-imagem">
+                        <label for="upload-imagem" class="upload-area" title="Clique para enviar imagem">
+                            <div id="preview-imagem" class="circulo-imagem"></div>
+                        </label>
+                        <input type="file" id="upload-imagem" accept="image/jpeg, image/png, image/jpg" style="display: none;">
+                    </div>
+                    <div class="bloco-card">
+                        <h3>BIO</h3>
+                        <p class="help">Nome, idade, informações pessoais e profissionais</p>
+                        <textarea id="bio-texto" class="texto-area" maxlength="400" placeholder="Descreva a persona..."></textarea>
+                        <div class="char-counter"><span id="bio-counter">0</span>/400</div>
+                    </div>
+                </div>
+                <div class="quadrantes-grid">
+                    <div class="quadrante bloco-card">
+                        <h3>COMPORTAMENTO</h3>
+                        <p class="help">Interesses, hobbies, hábitos, preferências, desejos, personalidade</p>
+                        <textarea id="comportamento-texto" class="texto-area" maxlength="400" placeholder="Quais são seus hobbies, interesses e características de personalidade?"></textarea>
+                        <div class="char-counter"><span id="comportamento-counter">0</span>/400</div>
+                    </div>
+                    <div class="quadrante bloco-card">
+                        <h3>METAS</h3>
+                        <p class="help">Objetivos da persona durante o uso do produto/serviço</p>
+                        <textarea id="metas-texto" class="texto-area" maxlength="400" placeholder="O que a persona deseja alcançar? Quais são seus objetivos principais?"></textarea>
+                        <div class="char-counter"><span id="metas-counter">0</span>/400</div>
+                    </div>
+                    <div class="quadrante bloco-card">
+                        <h3>FRUSTRAÇÕES</h3>
+                        <p class="help">Necessidades não atendidas, problemas e dificuldades</p>
+                        <textarea id="frustracoes-texto" class="texto-area" maxlength="400" placeholder="Quais obstáculos ela enfrenta? O que a frustra atualmente?"></textarea>
+                        <div class="char-counter"><span id="frustracoes-counter">0</span>/400</div>
+                    </div>
+                    <div class="quadrante bloco-card">
+                        <h3>TRATAMENTO</h3>
+                        <p class="help">Como devemos tratar o cliente? O que o deixa satisfeito?</p>
+                        <textarea id="tratamento-texto" class="texto-area" maxlength="400" placeholder="Qual o tom de voz ideal? Como podemos melhor atendê-la?"></textarea>
+                        <div class="char-counter"><span id="tratamento-counter">0</span>/400</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="botoes-acao no-print">
+            <button id="btn-limpar" class="btn secondary">Limpar Tudo</button>
+            <button id="btn-imprimir" class="btn primary">Imprimir</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

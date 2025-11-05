@@ -1,0 +1,642 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap');
+
+:root {
+  --cor-primaria: #406ee7;
+  --cor-primaria-escura: #3056d1;
+  --cor-texto-principal: #1f2933;
+  --cor-texto-secundario: #586069;
+  --cor-fundo: #f6f8fb;
+  --cor-borda: #e6e9ef;
+  --branco: #ffffff;
+  --cor-sucesso: #27ae60;
+  --cor-erro: #e74c3c;
+  --cor-aviso: #f39c12;
+  --sombra: 0 10px 30px rgba(16,24,40,0.06);
+  --sombra-card: 0 6px 18px rgba(22,28,40,0.04);
+  --gap: 18px;
+  --radius: 12px;
+}
+
+/* Reset / básico */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  font-size: 14px;
+}
+
+body {
+  font-family: 'Roboto', sans-serif;
+  background: var(--cor-fundo);
+  color: var(--cor-texto-principal);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 28px;
+  line-height: 1.5;
+}
+
+/* Container */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  background: var(--branco);
+  border-radius: var(--radius);
+  box-shadow: var(--sombra);
+  padding: 26px;
+  margin: 0 auto;
+  position: relative;
+}
+
+/* área que será impressa/exportada */
+.paper {
+  padding: 18px;
+  background: #ffffff !important;
+  border-radius: 8px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Header */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--cor-borda);
+  padding-bottom: 16px;
+  margin-bottom: 24px;
+}
+
+header h1 {
+  background: var(--cor-primaria);
+  color: var(--branco);
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-size: 1.1rem;
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.logo p {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.logo span {
+  font-size: 0.85rem;
+  color: var(--cor-texto-secundario);
+  display: block;
+  text-align: right;
+  font-weight: 500;
+}
+
+/* Grid principal - LAYOUT ATUALIZADO */
+.mapa-grid {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: var(--gap);
+  margin-bottom: 10px;
+}
+
+/* Coluna da BIO e imagem */
+.coluna-bio {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+/* Área da imagem */
+.bloco-imagem {
+  padding: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 220px;
+  transition: all 0.3s ease;
+}
+
+.upload-area {
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.upload-area:hover {
+  transform: scale(1.02);
+}
+
+.circulo-imagem {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: #eef4ff;
+  border: 2px dashed var(--cor-primaria);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.circulo-imagem:hover {
+  border-color: var(--cor-primaria-escura);
+  background: #e6eeff;
+}
+
+.circulo-imagem::before {
+  content: 'Enviar Imagem';
+  color: var(--cor-primaria);
+  font-weight: 700;
+  text-align: center;
+  padding: 0 10px;
+}
+
+.circulo-imagem img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.circulo-imagem.com-imagem::before {
+  display: none;
+}
+
+/* Cards e quadrantes */
+.bloco-card {
+  background: #ffffff !important;
+  border-radius: 8px;
+  padding: 14px;
+  border: 1px solid var(--cor-borda);
+  box-shadow: var(--sombra-card);
+  transition: all 0.3s ease;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  /* Altura fixa para os cards */
+  height: auto;
+  min-height: 280px;
+}
+
+.bloco-card:hover {
+  box-shadow: 0 8px 25px rgba(22,28,40,0.08);
+}
+
+/* Grid dos quadrantes */
+.quadrantes-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: var(--gap);
+}
+
+/* Quadrantes individuais */
+.quadrante {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow: visible;
+}
+
+h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--cor-texto-principal);
+  display: block;
+  padding-bottom: 6px;
+  border-bottom: 3px solid rgba(64,110,231,0.15);
+  width: fit-content;
+  font-weight: 600;
+}
+
+.help {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--cor-texto-secundario);
+  line-height: 1.4;
+}
+
+/* Textareas - TAMANHO FIXO E SEM BARRA DE ROLAGEM */
+.texto-area {
+  width: 100%;
+  height: 120px; /* Altura fixa */
+  min-height: 120px; /* Altura mínima fixa */
+  max-height: 120px; /* Altura máxima fixa */
+  overflow-y: auto; /* Apenas rolagem vertical quando necessário */
+  overflow-x: hidden; /* Remove rolagem horizontal */
+  resize: none; /* Remove a opção de redimensionar */
+  padding: 10px 12px;
+  margin-top: 6px;
+  border-radius: 6px;
+  border: 1px solid var(--cor-borda);
+  background: #ffffff;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.4;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  transition: all 0.3s ease;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.texto-area:focus {
+  outline: none;
+  border-color: var(--cor-primaria);
+  box-shadow: 0 0 0 3px rgba(64,110,231,0.1);
+}
+
+/* Contador de caracteres */
+.char-counter {
+  text-align: right;
+  font-size: 0.8rem;
+  color: var(--cor-texto-secundario);
+  margin-top: 6px;
+  font-weight: 500;
+}
+
+/* Botões */
+.botoes-acao {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--cor-borda);
+}
+
+.btn {
+  padding: 12px 24px;
+  border-radius: 8px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn.primary {
+  background: var(--cor-primaria);
+  color: #fff;
+  box-shadow: 0 8px 22px rgba(64,110,231,0.18);
+}
+
+.btn.primary:hover {
+  background: var(--cor-primaria-escura);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(64,110,231,0.25);
+}
+
+.btn.secondary {
+  background: #f2f4f7;
+  color: var(--cor-texto-principal);
+}
+
+.btn.secondary:hover {
+  background: #e8eaef;
+  transform: translateY(-2px);
+}
+
+.btn:disabled {
+  background-color: #a9b8d6;
+  color: #f0f0f0;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+/* Notificações */
+.notification {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 12px 20px;
+  border-radius: 6px;
+  color: white;
+  font-weight: 500;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transform: translateX(150%);
+  transition: transform 0.3s ease;
+  z-index: 1000;
+  max-width: 300px;
+}
+
+.notification.show {
+  transform: translateX(0);
+}
+
+.notification.success {
+  background: var(--cor-sucesso);
+}
+
+.notification.error {
+  background: var(--cor-erro);
+}
+
+/* Responsividade */
+@media (max-width: 1024px) {
+  .mapa-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .quadrantes-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .bloco-imagem {
+    min-height: 200px;
+  }
+  
+  .circulo-imagem {
+    width: 180px;
+    height: 180px;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    padding: 15px;
+  }
+  
+  .container {
+    padding: 20px;
+  }
+  
+  .paper {
+    padding: 12px;
+  }
+  
+  header {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+  
+  .logo span {
+    text-align: center;
+  }
+  
+  .botoes-acao {
+    flex-direction: column;
+  }
+  
+  .btn {
+    justify-content: center;
+  }
+  
+  .notification {
+    right: 10px;
+    left: 10px;
+    max-width: none;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 10px;
+  }
+  
+  .container {
+    padding: 15px;
+  }
+  
+  .mapa-grid {
+    gap: 15px;
+  }
+  
+  .quadrantes-grid {
+    gap: 15px;
+  }
+  
+  .bloco-card {
+    padding: 12px;
+  }
+  
+  .circulo-imagem {
+    width: 150px;
+    height: 150px;
+  }
+}
+
+/* Animações */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.mapa-grid > * {
+  animation: fadeIn 0.5s ease forwards;
+}
+
+/* Estados de foco melhorados */
+.btn:focus {
+  outline: 2px solid var(--cor-primaria);
+  outline-offset: 2px;
+}
+
+.texto-area:focus {
+  outline: 2px solid var(--cor-primaria);
+  outline-offset: -1px;
+}
+
+/* ESTILOS DE IMPRESSÃO MELHORADOS */
+@media print {
+  body {
+    background: white !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    font-size: 12pt;
+    line-height: 1.4;
+  }
+  
+  .container {
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: none !important;
+    width: 100% !important;
+  }
+  
+  .paper {
+    padding: 0 !important;
+    box-shadow: none !important;
+    width: 100% !important;
+  }
+  
+  /* Melhorar legibilidade do header */
+  header {
+    border-bottom: 2px solid #333 !important;
+    margin-bottom: 20px !important;
+    padding-bottom: 12px !important;
+  }
+  
+  header h1 {
+    background: #333 !important;
+    color: white !important;
+    font-size: 14pt !important;
+    padding: 8px 12px !important;
+  }
+  
+  .logo p {
+    font-size: 13pt !important;
+  }
+  
+  .logo span {
+    font-size: 10pt !important;
+    color: #666 !important;
+  }
+  
+  /* Layout de impressão otimizado */
+  .mapa-grid {
+    display: block !important;
+    margin-bottom: 0 !important;
+  }
+  
+  .coluna-bio {
+    display: block !important;
+    margin-bottom: 20px !important;
+    page-break-inside: avoid;
+  }
+  
+  .quadrantes-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 15px !important;
+    page-break-inside: avoid;
+  }
+  
+  /* Melhorar cards para impressão */
+  .bloco-card {
+    background: #ffffff !important;
+    box-shadow: none !important;
+    border: 1px solid #cccccc !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
+    margin-bottom: 15px !important;
+    padding: 12px !important;
+    height: auto !important;
+    min-height: 200px !important;
+  }
+  
+  /* Melhorar legibilidade dos títulos */
+  h3 {
+    font-size: 12pt !important;
+    border-bottom: 2px solid #333 !important;
+    margin-bottom: 8px !important;
+    color: #333 !important;
+  }
+  
+  .help {
+    font-size: 9pt !important;
+    color: #666 !important;
+    margin-bottom: 8px !important;
+  }
+  
+  /* Textareas otimizadas para impressão */
+  .texto-area {
+    border: 1px solid #ddd !important;
+    background: #ffffff !important;
+    height: 120px !important;
+    min-height: 120px !important;
+    max-height: 120px !important;
+    font-size: 11pt !important;
+    line-height: 1.3 !important;
+    padding: 8px 10px !important;
+    white-space: pre-wrap !important;
+    overflow: hidden !important; /* Remove completamente a rolagem na impressão */
+    resize: none !important;
+  }
+  
+  /* Contador de caracteres mais discreto */
+  .char-counter {
+    color: #999 !important;
+    font-size: 9pt !important;
+    margin-top: 4px !important;
+  }
+  
+  /* Imagem otimizada para impressão */
+  .bloco-imagem {
+    page-break-inside: avoid;
+    margin-bottom: 15px !important;
+    padding: 0 !important;
+    display: flex !important;
+    justify-content: center !important;
+  }
+  
+  .circulo-imagem {
+    border: 1px solid #ccc !important;
+    width: 150px !important;
+    height: 150px !important;
+  }
+  
+  .circulo-imagem img {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+  
+  /* Ocultar elementos não necessários na impressão */
+  .no-print {
+    display: none !important;
+  }
+  
+  .upload-area {
+    cursor: default !important;
+  }
+  
+  /* Evitar quebra de página dentro dos quadrantes */
+  .quadrante {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  
+  /* Garantir margens adequadas */
+  @page {
+    margin: 1cm;
+  }
+  
+  /* Indicador visual para campos vazios na impressão */
+  .texto-area:empty::before {
+    content: "(Não preenchido)";
+    color: #999;
+    font-style: italic;
+  }
+}
+
+/* Classe para elementos que não devem ser impressos */
+.no-print {
+  /* Esta classe é usada para elementos que devem ser ocultos na impressão */
+}
+
+/* Melhorias de acessibilidade */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Melhorias para alto contraste */
+@media (prefers-contrast: high) {
+  :root {
+    --cor-borda: #000000;
+    --cor-texto-secundario: #000000;
+  }
+  
+  .bloco-card {
+    border: 2px solid var(--cor-borda);
+  }
+}
